@@ -1344,3 +1344,121 @@ section.reels{overflow-x:clip}
 .prose ul.checks{list-style:none;padding-left:0}
 .prose ul.checks li{position:relative;padding-left:40px;margin-bottom:16px}
 .prose ul.checks li::before{content:"";position:absolute;left:0;top:.15em;width:26px;height:26px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* ===== Portada: H1 pequeño en recuadro azul y el «x5» como titular grande ===== */
+.hero .hero-wrap h1{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:.27em;width:max-content;max-width:100%;margin:0 auto 30px;padding:.72em 1.35em .72em 1.1em;background:#eef0f8;border:2px solid var(--blue);border-radius:16px;color:var(--blue);font-size:clamp(14px,1.45vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.01em;text-transform:none;white-space:nowrap;box-shadow:0 10px 28px rgba(27,27,203,.12)}
+.hero .hero-wrap h1::before{content:"";flex:0 0 auto;width:1.15em;height:1.15em;margin-right:.55em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8f8fe8,#1B1BCB 72%)}
+.hero .hero-wrap h1 .acc{color:inherit}
+.hero .hero-wrap h1 br{display:none}
+.hero .hero-wrap .hero-sub{max-width:none;margin:0 auto 40px;font-family:inherit;font-size:clamp(28px,4.75vw,92px);font-weight:700;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.hero .hero-wrap .hero-sub .hl{font-weight:inherit}
+@media(max-width:700px){
+ .hero .hero-wrap h1{font-size:clamp(11px,3.35vw,16px);padding:.75em 1em .75em .9em;border-width:1.5px;border-radius:12px;margin-bottom:20px}
+ .hero .hero-wrap h1::before{margin-right:.35em}
+ .hero .hero-wrap .hero-sub{font-size:clamp(25px,7.4vw,42px);margin-bottom:20px}
+}
+
+/* ===== Más aire entre secciones ===== */
+section{padding:72px 0}
+.hero + .reels-stats{padding-top:16px}
+.reels.reels-stats{padding-bottom:36px}
+.reels-stats + section{padding-top:84px;padding-bottom:44px}
+.reels-stats ~ .about{padding:60px 0 44px}
+.reels-stats ~ .results{padding:60px 0 44px}
+.reels-stats ~ .team-sec{padding:60px 0 44px}
+.reels-stats ~ .greviews{padding:76px 0}
+.reels-stats ~ .quote-sec{padding-top:84px}
+.faq-blue{padding:96px 0 44px;margin-top:40px}
+.casos-sec{padding:84px 0 56px}
+@media(max-width:700px){
+ section{padding:46px 0}
+ .hero + .reels-stats{padding-top:12px}
+ .reels.reels-stats{padding-bottom:20px}
+ .reels-stats + section{padding-top:52px;padding-bottom:26px}
+ .reels-stats ~ .about{padding:36px 0 28px}
+ .reels-stats ~ .results{padding:36px 0 28px}
+ .reels-stats ~ .team-sec{padding:36px 0 28px}
+ .reels-stats ~ .greviews{padding:48px 0}
+ .reels-stats ~ .quote-sec{padding-top:52px}
+ .faq-blue{padding:60px 0 28px}
+ .casos-sec{padding:48px 0 36px}
+ .page-head + .reels{padding-top:0}
+}
+
+/* ===== Portada: carrusel más cerca del titular y banda azul a todo el ancho ===== */
+.hero{padding-bottom:10px}
+.hero .hero-wrap .hero-sub{margin-bottom:12px}
+.hero + .reels-stats{padding-top:8px}
+.reels.reels-stats .wrap{max-width:none;padding:0}
+.reels-stats .reels-box{border-radius:0}
+.reels-stats .rs-cta{padding:0 20px}
+@media(max-width:700px){
+ .hero{padding-bottom:8px}
+ .hero .hero-wrap .hero-sub{margin-bottom:10px}
+ .hero + .reels-stats{padding-top:6px}
+ .reels.reels-stats .wrap{padding:0}
+}
+
+/* ===== Portada: escenario azul curvado, vídeos en arco (site.js) y cifras en cristal ===== */
+.reels-stats .reels-box{background:radial-gradient(75% 68% at 50% 6%,#9a9aff 0,#5a5af6 28%,#2f2fe2 55%,#1B1BCB 78%,#1818b4 100%);border-radius:50% 50% 0 0 / 70px 70px 0 0;padding:58px 0 190px;overflow:hidden}
+.reels-stats .reels-box::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px) 0 0/64px 64px;-webkit-mask-image:radial-gradient(70% 70% at 50% 30%,#000,transparent 80%);mask-image:radial-gradient(70% 70% at 50% 30%,#000,transparent 80%)}
+.reels-stats .reels-box::after{content:"";position:absolute;left:15%;right:15%;bottom:90px;height:150px;z-index:0;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(175,175,255,.7),transparent 75%);filter:blur(20px)}
+.reels-stats .reels-rows{position:relative;z-index:1;padding:20px 0 70px;margin-bottom:-40px}
+.reels-stats .rrow,.reels-stats .rtrack{overflow:visible}
+.reels-stats .rrow::before,.reels-stats .rrow::after{display:none}
+.reels-stats .rtrack{gap:26px}
+.reels-stats .rr{border:3px solid rgba(255,255,255,.92);border-radius:22px;box-shadow:0 28px 46px -18px rgba(5,5,70,.6),0 0 34px -6px rgba(190,190,255,.6);transform-origin:50% 100%;will-change:transform}
+.reels-stats .rr img{border-radius:19px}
+.reels-stats .stats{margin-top:-150px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 28px 56px -22px rgba(5,5,70,.55);color:#fff;padding:26px 20px 24px}
+.reels-stats .stats .stat b,.reels-stats .stats .stat span{color:#fff}
+.reels-stats .stats .stat b .pl{color:#cfcfff}
+.reels-stats .stats .stat>span{opacity:.85}
+.reels-stats .stats .stat+.stat{border-left:1px solid rgba(255,255,255,.26)}
+.reels.reels-stats{padding-bottom:0}
+.reels-stats .rs-cta{margin-top:0;padding:46px 20px 0}
+@media(max-width:700px){
+ .reels-stats .reels-box{border-radius:50% 50% 0 0 / 30px 30px 0 0;padding:34px 0 128px}
+ .reels-stats .reels-rows{padding:12px 0 46px;margin-bottom:-26px}
+ .reels-stats .rtrack{gap:16px}
+ .reels-stats .rr{border-radius:18px;border-width:2.5px}
+ .reels-stats .rr img{border-radius:15px}
+ .reels-stats .stats{margin-top:-100px;padding:18px 6px 16px}
+ .reels-stats .rs-cta{padding-top:32px}
+}
+
+/* Portada: botones bajo el carrusel menos redondos, el principal con degradado; tarjeta de cifras algo menos redonda */
+.reels-stats .rs-cta .btn{border-radius:16px}
+.reels-stats .rs-cta .btn i{border-radius:10px}
+.reels-stats .rs-cta .btn:not(.light){background:linear-gradient(115deg,#6c6cf8 0%,#3a3ae8 45%,#1B1BCB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 30px -14px rgba(27,27,203,.65)}
+.reels-stats .stats{border-radius:24px}
+@media(max-width:700px){
+ .reels-stats .rs-cta .btn{border-radius:14px}
+ .reels-stats .rs-cta .btn i{border-radius:9px}
+ .reels-stats .stats{border-radius:18px}
+}
+
+/* Portada: la tarjeta de cifras queda entera dentro del azul, con el mismo margen en cualquier pantalla (la mueve site.js) */
+.reels-stats .reels-box.has-stats{padding-bottom:52px}
+.reels-stats .reels-box.has-stats .stats{position:relative;z-index:3;margin:14px auto 0}
+.reels-stats .reels-box.has-stats::after{bottom:150px}
+@media(max-width:700px){
+ .reels-stats .reels-box.has-stats{padding-bottom:30px}
+ .reels-stats .reels-box.has-stats .stats{margin-top:12px}
+ .reels-stats .reels-box.has-stats::after{bottom:110px}
+}
+
+/* ===== Esquinas unificadas en toda la web: botones y recuadros pulsables, como los de la portada ===== */
+.btn{border-radius:16px}
+.btn i{border-radius:10px}
+.btn.sm{border-radius:12px}
+.btn.sm i{border-radius:8px}
+.menu{border-radius:14px}
+.menu a{border-radius:10px}
+.bfilter button,.legal-tabs a{border-radius:10px}
+.rreel{border-radius:10px}
+.mtc-go{border-radius:14px}
+@media(max-width:700px){.btn{border-radius:14px}.btn i{border-radius:9px}.btn.sm{border-radius:12px}.btn.sm i{border-radius:8px}}
+
+/* ===== Pie de página en las páginas sin bloque de preguntas azul: entrada con un degradado fino ===== */
+main:not(:has(> .faq-blue:last-child))+footer{margin-top:24px;padding-top:104px !important;background:linear-gradient(180deg,var(--bg) 0,#dcdcf0 11px,#b4b4ea 24px,#8282e2 38px,#5252da 53px,#3030d1 69px,var(--blue) 86px)}
+@media(max-width:700px){main:not(:has(> .faq-blue:last-child))+footer{margin-top:12px;padding-top:72px !important;background:linear-gradient(180deg,var(--bg) 0,#dcdcf0 7px,#b4b4ea 16px,#8282e2 25px,#5252da 35px,#3030d1 46px,var(--blue) 58px)}}

@@ -170,3 +170,21 @@ document.addEventListener('click',function(e){
   var t=vis(b).replace(/[→←↗]/g,'').replace(/\s+/g,' ').trim();
   if(t)window.dataLayer.push({event:'boton_click',boton_texto:t});
 },true);
+
+// portada: los vídeos del carrusel forman un arco (el del centro más grande; los de los lados bajan y se inclinan)
+(function(){
+  const sec=document.querySelector('.reels-stats');if(!sec)return;
+  // la tarjeta de cifras va DENTRO del bloque azul, para que su borde nunca coincida con el final del azul
+  const box=sec.querySelector('.reels-box'),st=sec.querySelector('.stats');if(box&&st){box.appendChild(st);box.classList.add('has-stats')}
+  const cards=[...sec.querySelectorAll('.rr')];let on=false,raf=0;
+  function frame(){
+    const w=innerWidth,m=w<700,lift=m?22:44,rot=m?4:5,big=m?1.04:1.07,less=m?.08:.11;
+    const ds=cards.map(c=>{const r=c.getBoundingClientRect();return Math.max(-1.3,Math.min(1.3,(r.left+r.width/2-w/2)/(w/2)))});
+    cards.forEach((c,i)=>{const d=ds[i];c.style.transform='translateY('+(d*d*lift).toFixed(1)+'px) rotate('+(d*rot).toFixed(2)+'deg) scale('+(big-Math.abs(d)*less).toFixed(3)+')'});
+    raf=on?requestAnimationFrame(frame):0;
+  }
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(frame)},{rootMargin:'150px'}).observe(sec);
+  else on=true;
+  frame();
+  addEventListener('resize',()=>{if(!raf)frame()});
+})();
